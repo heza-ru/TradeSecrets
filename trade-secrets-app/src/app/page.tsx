@@ -31,7 +31,7 @@ export default function Home() {
           <div className="text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">Politician Investment Tracker</h2>
             <p className="text-sm text-muted-foreground mb-4">
-              Track politicians' stock portfolios and investment activities across India and the U.S.
+              Track politicians&apos; stock portfolios and investment activities across India and the U.S.
             </p>
             <ApiStatus />
           </div>

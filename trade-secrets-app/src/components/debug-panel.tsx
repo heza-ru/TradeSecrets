@@ -148,7 +148,7 @@ export function DebugPanel({ className }: DebugPanelProps) {
           <ol className="list-decimal list-inside space-y-1 ml-2">
             <li>Go to your Supabase project dashboard</li>
             <li>Open the SQL Editor</li>
-            <li>Copy and paste the SQL from <code>src/lib/supabase-schema.sql</code></li>
+                    <li>Copy and paste the SQL from <code>src/lib/supabase-schema.sql</code>&quot;</li>
             <li>Run the SQL to create the tables</li>
             <li>Click "Test Supabase Connection" above</li>
           </ol>

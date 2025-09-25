@@ -92,7 +92,7 @@ export function MobileNav() {
                     </nav>
 
                     <div className="mt-8">
-                      <h3 className="text-sm font-semibold text-foreground mb-3">Library</h3>
+                      <h3 className="text-sm font-semibold text-foreground mb-3">Library&apos;</h3>
                       <div className="space-y-1">
                         <div className="text-sm text-muted-foreground hover:text-foreground cursor-pointer py-1">How many r's are in the wo</div>
                         <div className="text-sm text-muted-foreground hover:text-foreground cursor-pointer py-1">prompting guide</div>

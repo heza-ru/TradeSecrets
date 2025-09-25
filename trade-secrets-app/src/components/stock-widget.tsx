@@ -66,8 +66,8 @@ export function StockWidget({
       <Card className={compact ? "rounded-xl border border-border bg-card p-3" : "rounded-2xl border border-border bg-card hover:bg-muted/50 transition-all duration-300 cursor-pointer p-5"}>
         <CardContent className={compact ? "p-0" : "p-0"}>
           <div className="flex items-start space-x-3">
-            <div className={compact ? "w-8 h-8" : "w-10 h-10"} className="rounded-lg bg-muted flex items-center justify-center animate-pulse">
-              <div className={compact ? "w-4 h-4" : "w-6 h-6"} className="rounded bg-muted-foreground/20" />
+            <div className={`${compact ? "w-8 h-8" : "w-10 h-10"} rounded-lg bg-muted flex items-center justify-center animate-pulse`}>
+              <div className={`${compact ? "w-4 h-4" : "w-6 h-6"} rounded bg-muted-foreground/20`}></div>
             </div>
             <div className="flex-1 space-y-2">
               <div className="h-4 bg-muted rounded animate-pulse" />
@@ -84,11 +84,11 @@ export function StockWidget({
       <Card className={compact ? "rounded-xl border border-border bg-card p-3" : "rounded-2xl border border-border bg-card hover:bg-muted/50 transition-all duration-300 cursor-pointer p-5"}>
         <CardContent className={compact ? "p-0" : "p-0"}>
           <div className="flex items-start space-x-3">
-            <div className={compact ? "w-8 h-8" : "w-10 h-10"} className="rounded-lg bg-destructive/10 flex items-center justify-center">
+            <div className={`${compact ? "w-8 h-8" : "w-10 h-10"} rounded-lg bg-destructive/10 flex items-center justify-center`}>
               {hasApiKey() ? (
-                <RefreshCw className={compact ? "w-4 h-4" : "w-5 h-5"} className="text-destructive" />
+                <RefreshCw className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-destructive`} />
               ) : (
-                <WifiOff className={compact ? "w-4 h-4" : "w-5 h-5"} className="text-muted-foreground" />
+                <WifiOff className={`${compact ? "w-4 h-4" : "w-5 h-5"} text-muted-foreground`} />
               )}
             </div>
             <div className="flex-1">
@@ -109,7 +109,7 @@ export function StockWidget({
     <Card className={compact ? "rounded-xl border border-border bg-card p-3" : "rounded-2xl border border-border bg-card hover:bg-muted/50 transition-all duration-300 cursor-pointer p-5"}>
       <CardContent className={compact ? "p-0" : "p-0"}>
         <div className="flex items-start space-x-3">
-          <div className={compact ? "w-8 h-8" : "w-10 h-10"} className={`rounded-lg flex items-center justify-center font-bold text-sm ${stockData.change >= 0 ? 'bg-green-100 text-green-700 dark:bg-green-900/20 dark:text-green-400' : 'bg-red-100 text-red-700 dark:bg-red-900/20 dark:text-red-400'}`}>
+          <div className={`${compact ? "w-8 h-8" : "w-10 h-10"} rounded-lg flex items-center justify-center font-bold text-sm ${stockData.change >= 0 ? 'bg-green-100 text-green-700 dark:bg-green-900/20 dark:text-green-400' : 'bg-red-100 text-red-700 dark:bg-red-900/20 dark:text-red-400'}`}>
             {stockData.symbol}
           </div>
           <div className="flex-1">
@@ -125,16 +125,16 @@ export function StockWidget({
             </div>
 
             <div className="flex items-center justify-between">
-              <p className={compact ? "text-xs" : "text-sm"} className="text-muted-foreground">
+              <p className={`${compact ? "text-xs" : "text-sm"} text-muted-foreground`}>
                 {stockData.name}
               </p>
 
               {showChange && (
                 <div className="flex items-center space-x-1">
                   {stockData.change >= 0 ? (
-                    <TrendingUp className={compact ? "w-3 h-3" : "w-4 h-4"} className="text-green-600" />
+                    <TrendingUp className={`${compact ? "w-3 h-3" : "w-4 h-4"} text-green-600`} />
                   ) : (
-                    <TrendingDown className={compact ? "w-3 h-3" : "w-4 h-4"} className="text-red-600" />
+                    <TrendingDown className={`${compact ? "w-3 h-3" : "w-4 h-4"} text-red-600`} />
                   )}
                   <span className={`font-medium text-sm ${stockData.change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {formatPercentage(stockData.changePercent)}
