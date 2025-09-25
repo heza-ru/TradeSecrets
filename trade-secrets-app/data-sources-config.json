@@ -1,0 +1,149 @@
+{
+  "dataSources": {
+    "poliAPI": {
+      "name": "PoliAPI",
+      "description": "Real-time politician trading data with 36,000+ trades",
+      "baseUrl": "https://api.poliapi.com",
+      "requiresKey": true,
+      "signupUrl": "https://www.poliapi.com",
+      "documentationUrl": "https://docs.poliapi.com",
+      "endpoints": {
+        "politicians": "/politicians",
+        "trades": "/trades",
+        "disclosures": "/disclosures"
+      },
+      "rateLimit": "1000 requests/hour",
+      "features": [
+        "Real-time data updates",
+        "Comprehensive politician profiles",
+        "Detailed trade information",
+        "Historical data access"
+      ]
+    },
+    "volkdata": {
+      "name": "Volkdata",
+      "description": "Free platform with 6,100+ transactions from 100+ politicians",
+      "baseUrl": "https://api.volkdata.com",
+      "requiresKey": true,
+      "signupUrl": "https://www.volkdata.com",
+      "documentationUrl": "https://docs.volkdata.com",
+      "endpoints": {
+        "transactions": "/transactions",
+        "politicians": "/politicians"
+      },
+      "rateLimit": "100 requests/minute (free tier)",
+      "features": [
+        "Free tier available",
+        "Premium+ API access",
+        "Advanced analytics",
+        "Bulk data export"
+      ]
+    },
+    "capitolTrades": {
+      "name": "Capitol Trades",
+      "description": "Real-time politician trading data with 20+ years of expertise",
+      "baseUrl": "https://api.capitoltrades.com",
+      "requiresKey": false,
+      "signupUrl": "https://www.capitoltrades.com",
+      "documentationUrl": "https://docs.capitoltrades.com",
+      "endpoints": {
+        "trades": "/trades",
+        "politicians": "/politicians"
+      },
+      "rateLimit": "1000 requests/hour (free tier)",
+      "features": [
+        "Free tier available",
+        "20+ years historical data",
+        "Advanced filtering",
+        "Real-time updates"
+      ]
+    },
+    "smartInsider": {
+      "name": "Smart Insider",
+      "description": "Free database of US politician stock trades",
+      "baseUrl": "https://api.smartinsider.com",
+      "requiresKey": false,
+      "signupUrl": "https://www.smartinsider.com",
+      "documentationUrl": "https://docs.smartinsider.com",
+      "endpoints": {
+        "politicians": "/politicians",
+        "trades": "/trades"
+      },
+      "rateLimit": "500 requests/hour",
+      "features": [
+        "Completely free",
+        "Search by politician or stock",
+        "Comprehensive coverage",
+        "Easy integration"
+      ]
+    }
+  },
+  "stockDataSources": {
+    "alphaVantage": {
+      "name": "Alpha Vantage",
+      "description": "Free stock market data API",
+      "baseUrl": "https://www.alphavantage.co",
+      "requiresKey": true,
+      "signupUrl": "https://www.alphavantage.co/support/#api-key",
+      "documentationUrl": "https://www.alphavantage.co/documentation",
+      "endpoints": {
+        "quote": "/query",
+        "search": "/query",
+        "timeSeries": "/query"
+      },
+      "rateLimit": "5 requests/minute (free), 1200/minute (premium)",
+      "features": [
+        "Real-time stock quotes",
+        "Historical data",
+        "Technical indicators",
+        "Forex and crypto data"
+      ]
+    },
+    "iexCloud": {
+      "name": "IEX Cloud",
+      "description": "Financial data platform with free tier",
+      "baseUrl": "https://cloud.iexapis.com",
+      "requiresKey": true,
+      "signupUrl": "https://iexcloud.io",
+      "documentationUrl": "https://iexcloud.io/docs/api",
+      "endpoints": {
+        "quote": "/v1/stock/{symbol}/quote",
+        "company": "/v1/stock/{symbol}/company",
+        "stats": "/v1/stock/{symbol}/stats"
+      },
+      "rateLimit": "50,000 requests/month (free)",
+      "features": [
+        "Free tier available",
+        "Real-time quotes",
+        "Company information",
+        "Market statistics"
+      ]
+    },
+    "yahooFinance": {
+      "name": "Yahoo Finance",
+      "description": "Comprehensive financial data",
+      "baseUrl": "https://query1.finance.yahoo.com",
+      "requiresKey": false,
+      "signupUrl": "https://finance.yahoo.com",
+      "documentationUrl": "https://developer.yahoo.com/finance",
+      "endpoints": {
+        "quote": "/v8/finance/chart/{symbol}",
+        "search": "/v1/finance/search"
+      },
+      "rateLimit": "2000 requests/hour",
+      "features": [
+        "No API key required",
+        "Real-time data",
+        "Historical charts",
+        "News and analysis"
+      ]
+    }
+  },
+  "setupInstructions": {
+    "step1": "Sign up for API keys from the services you want to use",
+    "step2": "Create a .env.local file in your project root",
+    "step3": "Add your API keys to the .env.local file",
+    "step4": "Run the data sync: npm run sync:data",
+    "step5": "Schedule regular syncs using cron jobs or GitHub Actions"
+  }
+}

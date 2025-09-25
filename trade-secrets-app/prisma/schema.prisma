@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Politicians table
+model Politician {
+  id          String   @id @default(cuid())
+  name        String
+  country     String
+  party       String?
+  state       String?  // For India MPs
+  constituency String? // For India MPs
+  position    String?  // MP, Senator, etc.
+  sourceLink  String?  // Link to affidavit or disclosure
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  holdings    Holding[]
+
+  @@map("politicians")
+}
+
+// Stocks table
+model Stock {
+  id          String   @id @default(cuid())
+  ticker      String
+  name        String
+  country     String   // IN, US, etc.
+  sector      String?
+  industry    String?
+  exchange    String?  // NSE, BSE, NASDAQ, NYSE
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  holdings    Holding[]
+
+  @@map("stocks")
+}
+
+// Holdings/Investments table
+model Holding {
+  id            String   @id @default(cuid())
+  politicianId  String
+  stockId       String
+  year          Int
+  value         Float    // Value in USD
+  quantity      Int?     // Number of shares/units
+  transactionType String? // Buy, Sell, Hold
+  source        String   // Source of data (affidavit, disclosure, etc.)
+  disclosedDate DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  politician    Politician @relation(fields: [politicianId], references: [id], onDelete: Cascade)
+  stock         Stock      @relation(fields: [stockId], references: [id], onDelete: Cascade)
+
+  @@unique([politicianId, stockId, year])
+  @@map("holdings")
+}
